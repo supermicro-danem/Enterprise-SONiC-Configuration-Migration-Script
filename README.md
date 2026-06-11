@@ -181,7 +181,7 @@ Schema (schema_version 1):
 }
 ```
 
-- `placeholders` enumerates every placeholder token actually emitted in this run, in emission order. When a pre-flight argv supplied a real value (no placeholder was emitted), the field is not listed.
+- `placeholders` enumerates every placeholder token actually emitted in this run, in emission order. When a pre-flight argv supplied a real value (no placeholder was emitted), the field is not listed. Each entry represents a distinct value the operator must set; a token may appear multiple times in the generated config (for example, `<SET-MGMT-IP-CIDR>` appears in both the Management0 address line and the MCLAG source-ip line), and the operator's find/replace updates all occurrences.
 - `unsupported_features`, `warnings`, `notes` serialize the migrator's internal dataclasses with fields `line`, `line_number`, `context_stack`, and `reason` or `message`.
 - `defaults_applied` lists only the Cumulus defaults actually taken during this run.
 - The file ends with a single trailing newline for diff stability.

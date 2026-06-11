@@ -139,17 +139,23 @@ def get_user_inputs(
     mgmt_gateway_arg: Optional[str] = None,
     mclag_peer_ip_arg: Optional[str] = None,
     mgmt_ip_cidr_arg: Optional[str] = None,
-) -> Tuple[Dict[str, str], List[Dict]]:
+) -> Tuple[Dict[str, str], List[Dict], List[str]]:
     """Get user inputs for migration.
 
-    Returns (inputs, placeholders) where placeholders is a list of dicts
-    describing every placeholder token emitted (only populated in
+    Returns (inputs, placeholders, defaults_applied) where placeholders is a
+    list of dicts describing every placeholder token emitted (only populated in
     non-interactive mode).
     """
     print("=== Multi-OS to Enterprise Advanced SONiC Migration ===")
     print("Please provide the following information for the migration:\n")
 
     inputs = {}
+    # Each entry is a distinct value the operator must set on the target device.
+    # A token may appear multiple times in the generated config (e.g.
+    # SET-MGMT-IP-CIDR appears in both the Management0 address line and the
+    # MCLAG source-ip line); the operator's find/replace updates all occurrences.
+    # Do NOT enumerate per-occurrence - the portal uses this list as the unique
+    # set of values to prompt for, then replaces every occurrence in one pass.
     placeholders: List[Dict] = []
 
     # ------------------------------------------------------------------
