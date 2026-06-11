@@ -1,0 +1,675 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "juniper",
+  "hostname": "QFX-Leaf-Switch-01",
+  "stats": {
+    "vlans": 4,
+    "interfaces": 8,
+    "port_channels": 1,
+    "loopbacks": 1,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": true
+  },
+  "placeholders": [
+    {
+      "token": "<SET-ADMIN-PASSWORD>",
+      "kind": "admin_password",
+      "detail": null
+    },
+    {
+      "token": "<SET-MGMT-IP-CIDR>",
+      "kind": "mgmt_ip_cidr",
+      "detail": null
+    },
+    {
+      "token": "<SET-MGMT-GATEWAY>",
+      "kind": "mgmt_gateway",
+      "detail": null
+    },
+    {
+      "token": "<SET-RADIUS-KEY>",
+      "kind": "radius_key",
+      "detail": null
+    }
+  ],
+  "unsupported_features": [
+    {
+      "line": "system",
+      "line_number": 2,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "host-name QFX-Leaf-Switch-01",
+      "line_number": 3,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "root-authentication",
+      "line_number": 4,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "root-authentication",
+      "line_number": 4,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "encrypted-password \"$6$leaf123$def456\"; ## SECRET-DATA",
+      "line_number": 5,
+      "context_stack": [
+        "system",
+        "root-authentication"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "encrypted-password \"$6$leaf123$def456\"; ## SECRET-DATA",
+      "line_number": 5,
+      "context_stack": [
+        "system",
+        "root-authentication"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "name-server",
+      "line_number": 7,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "1.1.1.1",
+      "line_number": 8,
+      "context_stack": [
+        "system",
+        "name-server"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "1.0.0.1",
+      "line_number": 9,
+      "context_stack": [
+        "system",
+        "name-server"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "syslog",
+      "line_number": 11,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "syslog",
+      "line_number": 11,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "host 10.2.2.1",
+      "line_number": 12,
+      "context_stack": [
+        "system",
+        "syslog"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "any info",
+      "line_number": 13,
+      "context_stack": [
+        "system",
+        "syslog",
+        "host 10.2.2.1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "any info",
+      "line_number": 13,
+      "context_stack": [
+        "system",
+        "syslog",
+        "host 10.2.2.1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "host 10.2.2.2",
+      "line_number": 15,
+      "context_stack": [
+        "system",
+        "syslog"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "any info",
+      "line_number": 16,
+      "context_stack": [
+        "system",
+        "syslog",
+        "host 10.2.2.2"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "any info",
+      "line_number": 16,
+      "context_stack": [
+        "system",
+        "syslog",
+        "host 10.2.2.2"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "ntp",
+      "line_number": 19,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "ntp",
+      "line_number": 19,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "server 10.1.1.1",
+      "line_number": 20,
+      "context_stack": [
+        "system",
+        "ntp"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "server 10.1.1.2",
+      "line_number": 21,
+      "context_stack": [
+        "system",
+        "ntp"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "radius-server",
+      "line_number": 23,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "radius-server",
+      "line_number": 23,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "10.3.3.1",
+      "line_number": 24,
+      "context_stack": [
+        "system",
+        "radius-server"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "secret \"$9$radiuskey123\"; ## SECRET-DATA",
+      "line_number": 25,
+      "context_stack": [
+        "system",
+        "radius-server",
+        "10.3.3.1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "timeout 10",
+      "line_number": 26,
+      "context_stack": [
+        "system",
+        "radius-server",
+        "10.3.3.1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "retry-count 3",
+      "line_number": 27,
+      "context_stack": [
+        "system",
+        "radius-server",
+        "10.3.3.1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "authentication-order [ radius password ]",
+      "line_number": 30,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "authentication-order [ radius password ]",
+      "line_number": 30,
+      "context_stack": [
+        "system"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "chassis",
+      "line_number": 32,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "aggregated-devices",
+      "line_number": 33,
+      "context_stack": [
+        "chassis"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "ethernet",
+      "line_number": 34,
+      "context_stack": [
+        "chassis",
+        "aggregated-devices"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "device-count 11",
+      "line_number": 35,
+      "context_stack": [
+        "chassis",
+        "aggregated-devices",
+        "ethernet"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "interfaces",
+      "line_number": 39,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "unit 0",
+      "line_number": 42,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "family ethernet-switching",
+      "line_number": 43,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/0",
+        "unit 0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "unit 0",
+      "line_number": 53,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "family ethernet-switching",
+      "line_number": 54,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/1",
+        "unit 0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "unit 0",
+      "line_number": 64,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/2"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "family ethernet-switching",
+      "line_number": 65,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/2",
+        "unit 0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "unit 0",
+      "line_number": 75,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/3"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "family ethernet-switching",
+      "line_number": 76,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/3",
+        "unit 0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "unit 0",
+      "line_number": 86,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/4"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "family ethernet-switching",
+      "line_number": 87,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/4",
+        "unit 0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "unit 0",
+      "line_number": 97,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/5"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "family ethernet-switching",
+      "line_number": 98,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/5",
+        "unit 0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "aggregated-ether-options",
+      "line_number": 108,
+      "context_stack": [
+        "interfaces",
+        "ae10"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "lacp",
+      "line_number": 109,
+      "context_stack": [
+        "interfaces",
+        "ae10",
+        "aggregated-ether-options"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "active",
+      "line_number": 110,
+      "context_stack": [
+        "interfaces",
+        "ae10",
+        "aggregated-ether-options",
+        "lacp"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "unit 0",
+      "line_number": 113,
+      "context_stack": [
+        "interfaces",
+        "ae10"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "family ethernet-switching",
+      "line_number": 114,
+      "context_stack": [
+        "interfaces",
+        "ae10",
+        "unit 0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "ether-options",
+      "line_number": 124,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/6"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "ether-options",
+      "line_number": 130,
+      "context_stack": [
+        "interfaces",
+        "xe-0/0/7"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "unit 0",
+      "line_number": 161,
+      "context_stack": [
+        "interfaces",
+        "lo0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "family inet",
+      "line_number": 163,
+      "context_stack": [
+        "interfaces",
+        "lo0",
+        "unit 0"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "vlans",
+      "line_number": 169,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "protocols",
+      "line_number": 187,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "bgp",
+      "line_number": 188,
+      "context_stack": [
+        "protocols"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "group spine-peers",
+      "line_number": 189,
+      "context_stack": [
+        "protocols",
+        "bgp"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "type external",
+      "line_number": 190,
+      "context_stack": [
+        "protocols",
+        "bgp",
+        "group spine-peers"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "local-address 10.0.0.1",
+      "line_number": 191,
+      "context_stack": [
+        "protocols",
+        "bgp",
+        "group spine-peers"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "neighbor 10.10.10.1",
+      "line_number": 192,
+      "context_stack": [
+        "protocols",
+        "bgp",
+        "group spine-peers"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "peer-as 65001",
+      "line_number": 193,
+      "context_stack": [
+        "protocols",
+        "bgp",
+        "group spine-peers",
+        "neighbor 10.10.10.1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "neighbor 10.10.10.2",
+      "line_number": 196,
+      "context_stack": [
+        "protocols",
+        "bgp",
+        "group spine-peers"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "peer-as 65001",
+      "line_number": 197,
+      "context_stack": [
+        "protocols",
+        "bgp",
+        "group spine-peers",
+        "neighbor 10.10.10.2"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "mc-lag",
+      "line_number": 205,
+      "context_stack": [
+        "protocols"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "icp",
+      "line_number": 206,
+      "context_stack": [
+        "protocols",
+        "mc-lag"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "interface ae10",
+      "line_number": 211,
+      "context_stack": [
+        "protocols",
+        "mc-lag"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "mc-ae-id 10",
+      "line_number": 212,
+      "context_stack": [
+        "protocols",
+        "mc-lag",
+        "interface ae10"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "routing-options",
+      "line_number": 216,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "static",
+      "line_number": 218,
+      "context_stack": [
+        "routing-options"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    }
+  ],
+  "warnings": [],
+  "notes": [],
+  "defaults_applied": []
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "cisco",
+  "hostname": "Access-Switch-01",
+  "stats": {
+    "vlans": 4,
+    "interfaces": 8,
+    "port_channels": 1,
+    "loopbacks": 0,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": false
+  },
+  "placeholders": [
+    {
+      "token": "<SET-USER-PASSWORD:admin>",
+      "kind": "user_password",
+      "detail": "admin"
+    }
+  ],
+  "unsupported_features": [
+    {
+      "line": "version 9.3(5)",
+      "line_number": 4,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature telnet",
+      "line_number": 7,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature ssh",
+      "line_number": 8,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature bgp",
+      "line_number": 9,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature vrrp",
+      "line_number": 10,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature lldp",
+      "line_number": 11,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "ip domain-lookup",
+      "line_number": 15,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    }
+  ],
+  "warnings": [],
+  "notes": [],
+  "defaults_applied": []
+}

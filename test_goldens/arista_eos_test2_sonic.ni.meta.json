@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "arista",
+  "hostname": "Campus-Access-Switch-01",
+  "stats": {
+    "vlans": 4,
+    "interfaces": 8,
+    "port_channels": 1,
+    "loopbacks": 0,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": false
+  },
+  "placeholders": [
+    {
+      "token": "<SET-USER-PASSWORD:admin>",
+      "kind": "user_password",
+      "detail": "admin"
+    }
+  ],
+  "unsupported_features": [],
+  "warnings": [],
+  "notes": [],
+  "defaults_applied": []
+}

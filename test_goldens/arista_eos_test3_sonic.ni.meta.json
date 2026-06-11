@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "arista",
+  "hostname": "DC-Spine-Switch-01",
+  "stats": {
+    "vlans": 3,
+    "interfaces": 6,
+    "port_channels": 1,
+    "loopbacks": 2,
+    "static_routes": 3,
+    "bgp_configured": true,
+    "mlag_configured": false
+  },
+  "placeholders": [
+    {
+      "token": "<SET-USER-PASSWORD:admin>",
+      "kind": "user_password",
+      "detail": "admin"
+    },
+    {
+      "token": "<SET-USER-PASSWORD:operator>",
+      "kind": "user_password",
+      "detail": "operator"
+    },
+    {
+      "token": "<SET-RADIUS-KEY>",
+      "kind": "radius_key",
+      "detail": null
+    }
+  ],
+  "unsupported_features": [],
+  "warnings": [],
+  "notes": [],
+  "defaults_applied": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "arista",
+  "hostname": "DC-Leaf-Switch-01",
+  "stats": {
+    "vlans": 5,
+    "interfaces": 12,
+    "port_channels": 2,
+    "loopbacks": 1,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": true
+  },
+  "placeholders": [
+    {
+      "token": "<SET-USER-PASSWORD:admin>",
+      "kind": "user_password",
+      "detail": "admin"
+    },
+    {
+      "token": "<SET-USER-PASSWORD:operator>",
+      "kind": "user_password",
+      "detail": "operator"
+    },
+    {
+      "token": "<SET-MGMT-IP-CIDR>",
+      "kind": "mgmt_ip_cidr",
+      "detail": null
+    },
+    {
+      "token": "<SET-MGMT-GATEWAY>",
+      "kind": "mgmt_gateway",
+      "detail": null
+    },
+    {
+      "token": "<SET-RADIUS-KEY>",
+      "kind": "radius_key",
+      "detail": null
+    }
+  ],
+  "unsupported_features": [],
+  "warnings": [],
+  "notes": [],
+  "defaults_applied": []
+}

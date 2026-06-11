@@ -1,0 +1,23 @@
+======================================================================
+Migration Report
+======================================================================
+Input file: test_configs/cumulus_nclu_test1.txt
+Output file: test_outputs\cumulus_nclu_test1_sonic.ni.txt
+Hostname: DC-Leaf-Cumulus-01
+
+Statistics:
+----------------------------------------------------------------------
+VLANs: 4
+Physical Interfaces: 12
+Port-Channels: 2
+Loopback Interfaces: 1
+Static Routes: 1
+BGP Configured: True
+MCLAG Configured: True
+
+Warnings:
+----------------------------------------------------------------------
+global: Non-interactive mode: Cumulus AAA/RADIUS treated as not-in-use by default. Verify /etc/pam_radius_auth.conf and /etc/nsswitch.conf on the target device. (line 0)
+global: Non-interactive mode: NTP prefer not applied by default. Set preferred NTP server manually on the target device if required. (line 0)
+
+======================================================================
