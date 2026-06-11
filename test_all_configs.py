@@ -9,6 +9,17 @@ Golden-file diff mode (FR-8):
   printed for each failing file. Use --update-goldens to overwrite the
   goldens with the current outputs (intended for intentional output changes
   reviewed by a human).
+
+Non-interactive pass (FR-ENG-1..5):
+  A second test pass runs every fixture through the migrator with
+  --non-interactive and empty stdin. Outputs use a .ni infix:
+    test_outputs/<base>_sonic.ni.txt
+    test_outputs/<base>_sonic.ni.report.txt
+    test_outputs/<base>_sonic.ni.meta.json
+  If any NI run blocks on a prompt it will time out in 30 seconds and FAIL;
+  that timeout is the proof that no input() survives non-interactive mode.
+  NI goldens are stored in test_goldens/ with the same .ni.* names and are
+  compared by the same golden-diff logic as the default goldens.
 """
 
 import argparse
@@ -65,15 +76,15 @@ def run_migration_test(config_file, os_type, output_dir='test_outputs'):
     print(f"\n{'='*70}")
     print(f"Testing: {os.path.basename(config_file)} ({os_type.upper()})")
     print(f"{'='*70}")
-    
+
     # Create output directory if it doesn't exist
     os.makedirs(output_dir, exist_ok=True)
-    
+
     # Generate output filenames
     base_name = os.path.splitext(os.path.basename(config_file))[0]
     output_file = os.path.join(output_dir, f'{base_name}_sonic.txt')
     report_file = os.path.join(output_dir, f'{base_name}_sonic.report.txt')
-    
+
     # Prepare command
     cmd = [
         sys.executable,
@@ -82,14 +93,14 @@ def run_migration_test(config_file, os_type, output_dir='test_outputs'):
         output_file,
         '--source-os', os_type
     ]
-    
+
     # Get test inputs - provide enough inputs for all possible prompts
-    # Format: OS selection, admin password (always needed), 
-    #         management IP (if needed), gateway (if needed), 
+    # Format: OS selection, admin password (always needed),
+    #         management IP (if needed), gateway (if needed),
     #         MCLAG peer IP (if MLAG exists), RADIUS key (if RADIUS exists)
     # We provide extra inputs to handle variable scenarios
     base_input = TEST_INPUTS.get(os_type, TEST_INPUTS['cisco'])
-    
+
     # For Juniper, we need to handle cases with no users, MLAG, and RADIUS
     # Provide enough inputs: admin pass, mgmt IP (with CIDR), gateway, MCLAG peer, RADIUS key
     if os_type == 'juniper':
@@ -107,7 +118,7 @@ def run_migration_test(config_file, os_type, output_dir='test_outputs'):
         except:
             has_clag = False
             has_multiple_ntp = False
-        
+
         if has_clag:
             # Has MLAG: admin pass, mgmt IP, gateway, peer IP, NTP prefer (n if single, y/1 if multiple), AAA (y for test1, n for others), RADIUS IP/key (if AAA=y)
             # For test1: has RADIUS documented in comments, so use "y" for AAA
@@ -137,7 +148,7 @@ def run_migration_test(config_file, os_type, output_dir='test_outputs'):
                 test_input = f'{_TEST_PASSWORD}\nn\n'
     else:
         test_input = base_input
-    
+
     # Run migration
     try:
         process = subprocess.Popen(
@@ -148,14 +159,14 @@ def run_migration_test(config_file, os_type, output_dir='test_outputs'):
             text=True,
             encoding='utf-8'
         )
-        
+
         stdout, stderr = process.communicate(input=test_input, timeout=60)
-        
+
         # Check results
         success = process.returncode == 0
         output_exists = os.path.exists(output_file)
         report_exists = os.path.exists(report_file)
-        
+
         result = {
             'config_file': config_file,
             'os_type': os_type,
@@ -169,7 +180,7 @@ def run_migration_test(config_file, os_type, output_dir='test_outputs'):
             'stderr': stderr,
             'error': None
         }
-        
+
         # Check for errors in output
         if not success:
             result['error'] = f"Process returned code {process.returncode}"
@@ -179,9 +190,9 @@ def run_migration_test(config_file, os_type, output_dir='test_outputs'):
             result['error'] = "Output file was not created"
         elif not report_exists:
             result['error'] = "Report file was not created"
-        
+
         return result
-        
+
     except subprocess.TimeoutExpired:
         process.kill()
         return {
@@ -198,8 +209,122 @@ def run_migration_test(config_file, os_type, output_dir='test_outputs'):
             'error': f"Exception: {str(e)}"
         }
 
+
+def run_ni_migration_test(config_file, os_type, output_dir='test_outputs'):
+    """Run non-interactive migration test for a single configuration file.
+
+    Feeds empty stdin with a 30-second timeout. Any run that blocks on an
+    input() prompt will hit the timeout and fail, proving that no input()
+    call survives in --non-interactive mode.
+
+    Outputs use a .ni infix:
+      <base>_sonic.ni.txt
+      <base>_sonic.ni.report.txt
+      <base>_sonic.ni.meta.json
+    """
+    print(f"\n{'='*70}")
+    print(f"Testing NI: {os.path.basename(config_file)} ({os_type.upper()})")
+    print(f"{'='*70}")
+
+    os.makedirs(output_dir, exist_ok=True)
+
+    base_name = os.path.splitext(os.path.basename(config_file))[0]
+    output_file = os.path.join(output_dir, f'{base_name}_sonic.ni.txt')
+    report_file = os.path.join(output_dir, f'{base_name}_sonic.ni.report.txt')
+    meta_file = os.path.join(output_dir, f'{base_name}_sonic.ni.meta.json')
+
+    cmd = [
+        sys.executable,
+        'multi_os_to_sonic_migrator.py',
+        config_file,
+        output_file,
+        '--source-os', os_type,
+        '--non-interactive',
+    ]
+
+    try:
+        process = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding='utf-8'
+        )
+
+        # Empty stdin: if any input() fires the process blocks and hits the timeout
+        stdout, stderr = process.communicate(input='', timeout=30)
+
+        success = process.returncode == 0
+        output_exists = os.path.exists(output_file)
+        report_exists = os.path.exists(report_file)
+        meta_exists = os.path.exists(meta_file)
+
+        result = {
+            'config_file': config_file,
+            'os_type': os_type,
+            'success': success,
+            'return_code': process.returncode,
+            'output_file': output_file,
+            'output_exists': output_exists,
+            'report_file': report_file,
+            'report_exists': report_exists,
+            'meta_file': meta_file,
+            'meta_exists': meta_exists,
+            'stdout': stdout,
+            'stderr': stderr,
+            'error': None,
+            'ni': True,
+        }
+
+        if not success:
+            result['error'] = f"Process returned code {process.returncode}"
+            if stderr:
+                result['error'] += f": {stderr[:200]}"
+        elif not output_exists:
+            result['error'] = "Output file was not created"
+        elif not report_exists:
+            result['error'] = "Report file was not created"
+        elif not meta_exists:
+            result['error'] = "Meta JSON file was not created"
+
+        return result
+
+    except subprocess.TimeoutExpired:
+        process.kill()
+        return {
+            'config_file': config_file,
+            'os_type': os_type,
+            'success': False,
+            'error': 'NI process timed out after 30 seconds - input() prompt not suppressed',
+            'ni': True,
+        }
+    except Exception as e:
+        return {
+            'config_file': config_file,
+            'os_type': os_type,
+            'success': False,
+            'error': f"Exception: {str(e)}",
+            'ni': True,
+        }
+
+
 GOLDENS_DIR = 'test_goldens'
 OUTPUT_DIR = 'test_outputs'
+
+# Suffixes tracked by golden-diff and golden-update (both default and NI)
+_GOLDEN_SUFFIXES = (
+    '_sonic.txt',
+    '_sonic.report.txt',
+    '_sonic.ni.txt',
+    '_sonic.ni.report.txt',
+    '_sonic.ni.meta.json',
+)
+
+
+def _is_golden_file(fname: str) -> bool:
+    """Return True if fname matches any tracked golden suffix."""
+    return any(fname.endswith(s) for s in _GOLDEN_SUFFIXES)
 
 
 def _compare_output_to_golden(output_path: str, golden_path: str):
@@ -252,6 +377,11 @@ def run_hw_regression_assertions(output_dir: str):
     followed by either the keyword 'interface' (for interface-name
     sources) or an IP literal. A bare interface token is rejected by EAS.
 
+    Runs over default _sonic.txt outputs only (NI outputs are structurally
+    identical but contain placeholder tokens instead of real passwords;
+    the same hardware assertions apply and the NI outputs are checked
+    alongside the default ones).
+
     Returns a list of (file_path, line_number, line_text) violations.
     See hw-validation/HW_VALIDATION_REPORT.md and
     hw-validation/HW_VALIDATION_REPORT_V2.md.
@@ -269,7 +399,8 @@ def run_hw_regression_assertions(output_dir: str):
     block_end = _re.compile(r'^\s*exit\s*$', _re.IGNORECASE)
 
     for fname in sorted(os.listdir(output_dir)):
-        if not fname.endswith('_sonic.txt'):
+        # Check default outputs AND NI outputs (both end with _sonic.txt or _sonic.ni.txt)
+        if not (fname.endswith('_sonic.txt') or fname.endswith('_sonic.ni.txt')):
             continue
         fpath = os.path.join(output_dir, fname)
         try:
@@ -313,7 +444,11 @@ def run_hw_regression_assertions(output_dir: str):
             if us:
                 first = us.group(1)
                 # HW-10: first token must be 'interface' OR an IP literal.
-                if first.lower() != 'interface' and not ip_literal.match(first):
+                # Placeholder tokens (<SET-...>) are not real IP addresses but
+                # are acceptable in NI outputs; treat them as pass.
+                if (first.lower() != 'interface'
+                        and not ip_literal.match(first)
+                        and not (first.startswith('<') and first.endswith('>'))):
                     violations.append((fpath, i, line.rstrip('\n')))
             if eth_block_start.match(line):
                 in_eth_block = True
@@ -343,12 +478,17 @@ def run_hw_regression_assertions(output_dir: str):
 
 
 def run_golden_diff(output_dir: str, goldens_dir: str):
-    """Compare every *_sonic.txt and *_sonic.report.txt in output_dir against
-    goldens_dir. Returns (matches: int, mismatches: list of tuples)."""
+    """Compare every tracked golden file in output_dir against goldens_dir.
+
+    Tracked suffixes: _sonic.txt, _sonic.report.txt, _sonic.ni.txt,
+    _sonic.ni.report.txt, _sonic.ni.meta.json.
+
+    Returns (matches: int, mismatches: list of tuples).
+    """
     os.makedirs(goldens_dir, exist_ok=True)
     pairs = []
     for fname in sorted(os.listdir(output_dir)):
-        if fname.endswith('_sonic.txt') or fname.endswith('_sonic.report.txt'):
+        if _is_golden_file(fname):
             pairs.append((os.path.join(output_dir, fname), os.path.join(goldens_dir, fname)))
     matches = 0
     mismatches = []
@@ -362,12 +502,17 @@ def run_golden_diff(output_dir: str, goldens_dir: str):
 
 
 def update_goldens(output_dir: str, goldens_dir: str):
-    """Copy every output file into goldens_dir, overwriting existing goldens.
-    Returns the list of changed file paths."""
+    """Copy every tracked output file into goldens_dir, overwriting existing goldens.
+
+    Tracked suffixes: _sonic.txt, _sonic.report.txt, _sonic.ni.txt,
+    _sonic.ni.report.txt, _sonic.ni.meta.json.
+
+    Returns the list of changed file paths.
+    """
     os.makedirs(goldens_dir, exist_ok=True)
     changed = []
     for fname in sorted(os.listdir(output_dir)):
-        if not (fname.endswith('_sonic.txt') or fname.endswith('_sonic.report.txt')):
+        if not _is_golden_file(fname):
             continue
         out_path = os.path.join(output_dir, fname)
         gold_path = os.path.join(goldens_dir, fname)
@@ -412,7 +557,7 @@ def main():
     passed_tests = 0
     failed_tests = 0
 
-    # Test all configurations
+    # Test all configurations (default interactive pass)
     for os_type, configs in TEST_CONFIGS.items():
         print(f"\n{'='*70}")
         print(f"Testing {os_type.upper()} configurations ({len(configs)} files)")
@@ -443,7 +588,7 @@ def main():
                 if result.get('error'):
                     print(f"  Error: {result['error']}")
 
-    # Print summary
+    # Print summary for default pass
     print(f"\n{'='*70}")
     print("TEST SUMMARY")
     print(f"{'='*70}")
@@ -468,10 +613,79 @@ def main():
                         stderr_preview += "..."
                     print(f"  Stderr: {stderr_preview}")
 
+    # ------------------------------------------------------------------
+    # Non-interactive test pass (FR-ENG-1..5)
+    # ------------------------------------------------------------------
+    print(f"\n{'='*70}")
+    print("NON-INTERACTIVE TEST PASS (--non-interactive, empty stdin)")
+    print(f"{'='*70}")
+
+    ni_results = []
+    ni_total = 0
+    ni_passed = 0
+    ni_failed = 0
+
+    for os_type, configs in TEST_CONFIGS.items():
+        print(f"\n{'='*70}")
+        print(f"NI Testing {os_type.upper()} configurations ({len(configs)} files)")
+        print(f"{'='*70}")
+
+        for config_file in configs:
+            if not os.path.exists(config_file):
+                print(f"WARNING: Config file not found: {config_file}")
+                ni_results.append({
+                    'config_file': config_file,
+                    'os_type': os_type,
+                    'success': False,
+                    'error': 'Config file not found',
+                    'ni': True,
+                })
+                ni_failed += 1
+                continue
+
+            ni_total += 1
+            result = run_ni_migration_test(config_file, os_type)
+            ni_results.append(result)
+
+            if result.get('success') and not result.get('error'):
+                ni_passed += 1
+                print(f"[PASS-NI] {os.path.basename(config_file)}")
+            else:
+                ni_failed += 1
+                print(f"[FAIL-NI] {os.path.basename(config_file)}")
+                if result.get('error'):
+                    print(f"  Error: {result['error']}")
+
+    print(f"\n{'='*70}")
+    print("NI TEST SUMMARY")
+    print(f"{'='*70}")
+    print(f"Total NI tests: {ni_total}")
+    print(f"Passed: {ni_passed}")
+    print(f"Failed: {ni_failed}")
+    print(f"Success rate: {(ni_passed/ni_total*100):.1f}%" if ni_total > 0 else "N/A")
+
+    if ni_failed > 0:
+        print(f"\n{'='*70}")
+        print("FAILED NI TESTS DETAILS")
+        print(f"{'='*70}")
+        for result in ni_results:
+            if not result.get('success') or result.get('error'):
+                print(f"\n{result['os_type'].upper()}: {os.path.basename(result['config_file'])}")
+                if result.get('error'):
+                    print(f"  Error: {result['error']}")
+                if result.get('stderr'):
+                    stderr_preview = result['stderr'][:300]
+                    if len(result['stderr']) > 300:
+                        stderr_preview += "..."
+                    print(f"  Stderr: {stderr_preview}")
+
+    # Combine counts for final pass/fail decision
+    total_failed_all = failed_tests + ni_failed
+
     # Hardware-validated IS-CLI regression checks (HW-3/HW-4 range keyword;
     # HW-7 spanning-tree mode; HW-9 LAG member MTU; HW-10 update-source
     # interface keyword). Runs before the golden diff so a regression is
-    # flagged distinctly from a golden-drift.
+    # flagged distinctly from a golden-drift. Covers both default and NI outputs.
     print(f"\n{'='*70}")
     print("HW REGRESSION ASSERTIONS (HW-3/HW-4/HW-7/HW-9/HW-10)")
     print(f"{'='*70}")
@@ -523,7 +737,7 @@ def main():
 
     print("Golden diff check: PASS")
     # Return exit code based on migration results.
-    sys.exit(0 if failed_tests == 0 else 1)
+    sys.exit(0 if total_failed_all == 0 else 1)
 
 if __name__ == '__main__':
     main()

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "cumulus",
+  "hostname": "DC-Leaf-Cumulus-01",
+  "stats": {
+    "vlans": 4,
+    "interfaces": 12,
+    "port_channels": 2,
+    "loopbacks": 1,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": true
+  },
+  "placeholders": [
+    {
+      "token": "<SET-ADMIN-PASSWORD>",
+      "kind": "admin_password",
+      "detail": null
+    },
+    {
+      "token": "<SET-MGMT-IP-CIDR>",
+      "kind": "mgmt_ip_cidr",
+      "detail": null
+    },
+    {
+      "token": "<SET-MGMT-GATEWAY>",
+      "kind": "mgmt_gateway",
+      "detail": null
+    }
+  ],
+  "unsupported_features": [],
+  "warnings": [
+    {
+      "line": "",
+      "line_number": 0,
+      "context_stack": [],
+      "message": "Non-interactive mode: Cumulus AAA/RADIUS treated as not-in-use by default. Verify /etc/pam_radius_auth.conf and /etc/nsswitch.conf on the target device."
+    },
+    {
+      "line": "",
+      "line_number": 0,
+      "context_stack": [],
+      "message": "Non-interactive mode: NTP prefer not applied by default. Set preferred NTP server manually on the target device if required."
+    }
+  ],
+  "notes": [],
+  "defaults_applied": [
+    "cumulus_aaa_radius_not_in_use",
+    "cumulus_ntp_prefer_skipped"
+  ]
+}

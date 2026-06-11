@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "cumulus",
+  "hostname": "Campus-Access-Cumulus-01",
+  "stats": {
+    "vlans": 3,
+    "interfaces": 8,
+    "port_channels": 1,
+    "loopbacks": 1,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": false
+  },
+  "placeholders": [
+    {
+      "token": "<SET-ADMIN-PASSWORD>",
+      "kind": "admin_password",
+      "detail": null
+    }
+  ],
+  "unsupported_features": [],
+  "warnings": [
+    {
+      "line": "",
+      "line_number": 0,
+      "context_stack": [],
+      "message": "Non-interactive mode: Cumulus AAA/RADIUS treated as not-in-use by default. Verify /etc/pam_radius_auth.conf and /etc/nsswitch.conf on the target device."
+    }
+  ],
+  "notes": [],
+  "defaults_applied": [
+    "cumulus_aaa_radius_not_in_use"
+  ]
+}

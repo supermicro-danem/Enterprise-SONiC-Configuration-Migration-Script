@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "arista",
+  "hostname": "Arista-EOS-Switch-01",
+  "stats": {
+    "vlans": 4,
+    "interfaces": 8,
+    "port_channels": 8,
+    "loopbacks": 1,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": true
+  },
+  "placeholders": [
+    {
+      "token": "<SET-USER-PASSWORD:admin>",
+      "kind": "user_password",
+      "detail": "admin"
+    },
+    {
+      "token": "<SET-USER-PASSWORD:operator>",
+      "kind": "user_password",
+      "detail": "operator"
+    },
+    {
+      "token": "<SET-MGMT-IP-CIDR>",
+      "kind": "mgmt_ip_cidr",
+      "detail": null
+    },
+    {
+      "token": "<SET-MGMT-GATEWAY>",
+      "kind": "mgmt_gateway",
+      "detail": null
+    },
+    {
+      "token": "<SET-RADIUS-KEY>",
+      "kind": "radius_key",
+      "detail": null
+    }
+  ],
+  "unsupported_features": [
+    {
+      "line": "session-limit 10",
+      "line_number": 216,
+      "context_stack": [
+        "vlan 1",
+        "vlan 100",
+        "vlan 200",
+        "vlan 300",
+        "interface Ethernet1",
+        "interface Ethernet2",
+        "interface Ethernet3",
+        "interface Ethernet4",
+        "interface Ethernet5",
+        "interface range Ethernet6-10",
+        "interface Ethernet11",
+        "interface Ethernet12",
+        "interface Ethernet13",
+        "interface Port-Channel10",
+        "interface Port-Channel20",
+        "interface range Port-Channel30-35",
+        "interface Port-Channel30",
+        "interface Port-Channel31",
+        "interface Port-Channel32",
+        "interface Vlan100",
+        "interface Vlan200",
+        "mlag configuration",
+        "route-map OUTBOUND-FILTER",
+        "router bgp 65001",
+        "neighbor 10.10.10.3",
+        "interface Loopback0",
+        "line console",
+        "line vty"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    }
+  ],
+  "warnings": [],
+  "notes": [],
+  "defaults_applied": []
+}

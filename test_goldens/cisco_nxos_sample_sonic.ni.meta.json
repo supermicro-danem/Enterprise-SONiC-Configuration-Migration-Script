@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "cisco",
+  "hostname": "NX-OS-Switch-01",
+  "stats": {
+    "vlans": 4,
+    "interfaces": 8,
+    "port_channels": 9,
+    "loopbacks": 1,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": true
+  },
+  "placeholders": [
+    {
+      "token": "<SET-USER-PASSWORD:admin>",
+      "kind": "user_password",
+      "detail": "admin"
+    },
+    {
+      "token": "<SET-USER-PASSWORD:operator>",
+      "kind": "user_password",
+      "detail": "operator"
+    },
+    {
+      "token": "<SET-MGMT-IP-CIDR>",
+      "kind": "mgmt_ip_cidr",
+      "detail": null
+    },
+    {
+      "token": "<SET-MGMT-GATEWAY>",
+      "kind": "mgmt_gateway",
+      "detail": null
+    },
+    {
+      "token": "<SET-RADIUS-KEY>",
+      "kind": "radius_key",
+      "detail": null
+    }
+  ],
+  "unsupported_features": [
+    {
+      "line": "version 9.3(5)",
+      "line_number": 3,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature telnet",
+      "line_number": 6,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature ssh",
+      "line_number": 7,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature bgp",
+      "line_number": 8,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature vpc",
+      "line_number": 9,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature lldp",
+      "line_number": 10,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "ip domain-lookup",
+      "line_number": 15,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "peer-gateway",
+      "line_number": 170,
+      "context_stack": [
+        "vlan 1",
+        "vlan 100",
+        "vlan 200",
+        "vlan 300",
+        "interface Ethernet1/1",
+        "interface Ethernet1/2",
+        "interface Ethernet1/3",
+        "interface Ethernet1/4",
+        "interface Ethernet1/5",
+        "interface range ethernet 1/6-10",
+        "interface Ethernet1/11",
+        "interface Ethernet1/12",
+        "interface Ethernet1/13",
+        "interface port-channel 10",
+        "interface port-channel 20",
+        "interface port-channel 30-35",
+        "interface port-channel 30",
+        "interface port-channel 31",
+        "interface port-channel 32",
+        "interface vlan 100",
+        "interface vlan 200",
+        "vpc domain 1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "auto-recovery",
+      "line_number": 171,
+      "context_stack": [
+        "vlan 1",
+        "vlan 100",
+        "vlan 200",
+        "vlan 300",
+        "interface Ethernet1/1",
+        "interface Ethernet1/2",
+        "interface Ethernet1/3",
+        "interface Ethernet1/4",
+        "interface Ethernet1/5",
+        "interface range ethernet 1/6-10",
+        "interface Ethernet1/11",
+        "interface Ethernet1/12",
+        "interface Ethernet1/13",
+        "interface port-channel 10",
+        "interface port-channel 20",
+        "interface port-channel 30-35",
+        "interface port-channel 30",
+        "interface port-channel 31",
+        "interface port-channel 32",
+        "interface vlan 100",
+        "interface vlan 200",
+        "vpc domain 1"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "session-limit 10",
+      "line_number": 202,
+      "context_stack": [
+        "vlan 1",
+        "vlan 100",
+        "vlan 200",
+        "vlan 300",
+        "interface Ethernet1/1",
+        "interface Ethernet1/2",
+        "interface Ethernet1/3",
+        "interface Ethernet1/4",
+        "interface Ethernet1/5",
+        "interface range ethernet 1/6-10",
+        "interface Ethernet1/11",
+        "interface Ethernet1/12",
+        "interface Ethernet1/13",
+        "interface port-channel 10",
+        "interface port-channel 20",
+        "interface port-channel 30-35",
+        "interface port-channel 30",
+        "interface port-channel 31",
+        "interface port-channel 32",
+        "interface vlan 100",
+        "interface vlan 200",
+        "vpc domain 1",
+        "router bgp 65001",
+        "neighbor 10.10.10.3",
+        "interface Loopback0",
+        "line console",
+        "line vty"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    }
+  ],
+  "warnings": [],
+  "notes": [],
+  "defaults_applied": []
+}

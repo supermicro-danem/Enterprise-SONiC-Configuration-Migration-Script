@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "cisco",
+  "hostname": "DC-Edge-Switch-01",
+  "stats": {
+    "vlans": 5,
+    "interfaces": 14,
+    "port_channels": 3,
+    "loopbacks": 1,
+    "static_routes": 1,
+    "bgp_configured": true,
+    "mlag_configured": true
+  },
+  "placeholders": [
+    {
+      "token": "<SET-USER-PASSWORD:admin>",
+      "kind": "user_password",
+      "detail": "admin"
+    },
+    {
+      "token": "<SET-USER-PASSWORD:operator>",
+      "kind": "user_password",
+      "detail": "operator"
+    },
+    {
+      "token": "<SET-USER-PASSWORD:guest>",
+      "kind": "user_password",
+      "detail": "guest"
+    },
+    {
+      "token": "<SET-MGMT-IP-CIDR>",
+      "kind": "mgmt_ip_cidr",
+      "detail": null
+    },
+    {
+      "token": "<SET-MGMT-GATEWAY>",
+      "kind": "mgmt_gateway",
+      "detail": null
+    },
+    {
+      "token": "<SET-RADIUS-KEY>",
+      "kind": "radius_key",
+      "detail": null
+    }
+  ],
+  "unsupported_features": [
+    {
+      "line": "version 9.3(5)",
+      "line_number": 4,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature telnet",
+      "line_number": 7,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature ssh",
+      "line_number": 8,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature bgp",
+      "line_number": 9,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature vpc",
+      "line_number": 10,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "feature lldp",
+      "line_number": 11,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "ip domain-lookup",
+      "line_number": 17,
+      "context_stack": [],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    },
+    {
+      "line": "role priority 100",
+      "line_number": 204,
+      "context_stack": [
+        "vlan 1",
+        "vlan 10",
+        "vlan 20",
+        "vlan 30",
+        "vlan 40",
+        "interface Ethernet1/1",
+        "interface Ethernet1/2",
+        "interface Ethernet1/3",
+        "interface Ethernet1/4",
+        "interface Ethernet1/5",
+        "interface Ethernet1/6",
+        "interface Ethernet1/7",
+        "interface Ethernet1/8",
+        "interface port-channel 10",
+        "interface port-channel 20",
+        "interface port-channel 30",
+        "interface Ethernet1/9",
+        "interface Ethernet1/10",
+        "interface Ethernet1/11",
+        "interface Ethernet1/12",
+        "interface Ethernet1/13",
+        "interface Ethernet1/14",
+        "interface vlan 10",
+        "interface vlan 20",
+        "interface vlan 30",
+        "interface vlan 40",
+        "interface Loopback0",
+        "vpc domain 10"
+      ],
+      "reason": "Configuration not translated; configure manually on SONiC if needed."
+    }
+  ],
+  "warnings": [],
+  "notes": [],
+  "defaults_applied": []
+}

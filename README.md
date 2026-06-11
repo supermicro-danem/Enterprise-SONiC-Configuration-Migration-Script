@@ -80,6 +80,112 @@ python3 multi_os_to_sonic_migrator.py juniper_config.txt sonic_output.txt --sour
 python3 multi_os_to_sonic_migrator.py cumulus_config.txt sonic_output.txt --source-os cumulus
 ```
 
+## Non-Interactive Mode
+
+The `--non-interactive` flag (alias: `--emit-placeholders`) suppresses all `input()` prompts. Every value that would normally be requested at the terminal is replaced by a clearly-marked placeholder token in the generated SONiC configuration, making the output safe to post-process automatically without human intervention.
+
+```bash
+python3 multi_os_to_sonic_migrator.py config.txt out.txt --source-os cisco --non-interactive
+```
+
+### Pre-flight arguments
+
+These optional arguments supply real values in non-interactive mode, avoiding placeholders for the corresponding fields. They have no effect in interactive mode.
+
+| Argument | Purpose |
+|---|---|
+| `--mgmt-gateway <IP>` | Management interface default gateway |
+| `--mclag-peer-ip <IP>` | MCLAG peer Management0 IP address |
+| `--mgmt-ip-cidr <IP/PREFIX>` | Management interface IP with prefix (e.g. `192.168.1.10/24`); required when the source config uses DHCP and MCLAG is configured |
+
+Example with pre-flight values:
+```bash
+python3 multi_os_to_sonic_migrator.py leaf.txt out.txt --source-os arista \
+  --non-interactive \
+  --mgmt-gateway 192.168.100.1 \
+  --mclag-peer-ip 192.168.100.2 \
+  --mgmt-ip-cidr 192.168.100.10/24
+```
+
+### Placeholder token contract
+
+The following placeholder tokens are emitted when the corresponding value is not supplied via a pre-flight argument (or cannot be inferred from the source config):
+
+| Token | Kind | When emitted |
+|---|---|---|
+| `<SET-USER-PASSWORD:USERNAME>` | `user_password` | For each parsed user; USERNAME is the actual username with original case |
+| `<SET-ADMIN-PASSWORD>` | `admin_password` | When no "admin" user was found in the parsed config |
+| `<SET-MGMT-GATEWAY>` | `mgmt_gateway` | Gateway not in config, not inferable, and `--mgmt-gateway` not supplied |
+| `<SET-MGMT-IP-CIDR>` | `mgmt_ip_cidr` | MCLAG present, management IP is DHCP or absent, and `--mgmt-ip-cidr` not supplied |
+| `<SET-MCLAG-PEER-IP>` | `mclag_peer_ip` | MCLAG present, no peer address in config, and `--mclag-peer-ip` not supplied |
+| `<SET-RADIUS-KEY>` | `radius_key` | RADIUS server configured in source and no key can be auto-derived (source keys are encrypted) |
+
+Secrets (passwords, RADIUS keys) are NEVER accepted on the command line. They are always emitted as placeholder tokens. Supply them manually after reviewing the generated config.
+
+### Cumulus defaults in non-interactive mode
+
+When `--non-interactive` is set for a Cumulus source config, the following defaults are applied silently rather than prompting:
+
+- **AAA/RADIUS**: treated as not-in-use. If RADIUS authentication is actually configured via `/etc/pam_radius_auth.conf`, add the RADIUS config manually after migration. A warning is recorded in the report.
+- **NTP prefer**: not applied. If a preferred NTP server is required, set it manually. A warning is recorded in the report.
+
+The `defaults_applied` array in the sidecar JSON lists which defaults were taken for a given run.
+
+### Exit code 3 - non-interactive OS detection failure
+
+When `--non-interactive` is set and `--source-os` is omitted, the tool attempts auto-detection. If auto-detection fails (returns `None`), the tool prints a message to stderr and exits with code 3:
+
+```
+Could not auto-detect source OS; re-run with --source-os
+```
+
+Exit codes used by this tool:
+- `0` - success
+- `1` - generic error (file not found, parse failure, etc.)
+- `2` - argparse error (invalid arguments)
+- `3` - non-interactive OS detection failure
+
+### Sidecar meta.json
+
+In non-interactive mode, a structured sidecar JSON file is written alongside the report:
+
+```
+<output_base>_sonic.meta.json
+```
+
+Schema (schema_version 1):
+
+```json
+{
+  "schema_version": 1,
+  "non_interactive": true,
+  "source_os": "cisco",
+  "hostname": "MySwitch",
+  "stats": {
+    "vlans": 4,
+    "interfaces": 12,
+    "port_channels": 2,
+    "loopbacks": 1,
+    "static_routes": 0,
+    "bgp_configured": true,
+    "mlag_configured": false
+  },
+  "placeholders": [
+    { "token": "<SET-USER-PASSWORD:admin>", "kind": "user_password", "detail": "admin" },
+    { "token": "<SET-ADMIN-PASSWORD>", "kind": "admin_password", "detail": null }
+  ],
+  "unsupported_features": [ ... ],
+  "warnings": [ ... ],
+  "notes": [ ... ],
+  "defaults_applied": [ "cumulus_aaa_radius_not_in_use", "cumulus_ntp_prefer_skipped" ]
+}
+```
+
+- `placeholders` enumerates every placeholder token actually emitted in this run, in emission order. When a pre-flight argv supplied a real value (no placeholder was emitted), the field is not listed. Each entry represents a distinct value the operator must set; a token may appear multiple times in the generated config (for example, `<SET-MGMT-IP-CIDR>` appears in both the Management0 address line and the MCLAG source-ip line), and the operator's find/replace updates all occurrences.
+- `unsupported_features`, `warnings`, `notes` serialize the migrator's internal dataclasses with fields `line`, `line_number`, `context_stack`, and `reason` or `message`.
+- `defaults_applied` lists only the Cumulus defaults actually taken during this run.
+- The file ends with a single trailing newline for diff stability.
+
 ## Interactive Prompts
 
 During migration, the tool will prompt for:
@@ -316,6 +422,16 @@ This tool has been validated against live Supermicro SSE-T8164 running Enterpris
 - **Undefined route-maps**: If a source configuration references a route-map under BGP `redistribute` that it does not define, EAS rejects the command with `%Error: No instance found`. The source config must provide the referenced route-map definitions.
 
 ## Version History
+
+- **v1.5**: Non-interactive placeholder mode + portal integration prereq
+  - `--non-interactive` / `--emit-placeholders` flag: suppresses all `input()` prompts; placeholder tokens emitted in generated config
+  - Pre-flight args: `--mgmt-gateway`, `--mclag-peer-ip`, `--mgmt-ip-cidr` for supplying non-secret site values without prompting
+  - Structured sidecar JSON: `<output_base>_sonic.meta.json` written in non-interactive mode with schema_version=1; enumerates stats, placeholders, unsupported features, warnings, notes, and defaults_applied
+  - Cumulus non-interactive defaults: AAA/RADIUS treated as not-in-use; NTP prefer skipped; both recorded as warnings and in defaults_applied
+  - Exit code 3: non-interactive mode + no `--source-os` + auto-detection failure exits with code 3 (not a guess)
+  - `get_user_inputs` returns `(inputs, placeholders, defaults_applied)` tuple; default interactive callers unaffected (empty placeholder list, no meta.json written)
+  - Test harness: second NI pass in `test_all_configs.py` runs all 16 fixtures with `--non-interactive` and empty stdin; 30-second timeout proves no `input()` survives; `*.ni.*` golden files added
+  - 80 total golden files (32 default + 48 NI); all pass
 
 - **v1.4**: Hardware-validated IS-CLI first pass
   - **Paste boundary**: `end` + `exit` + comment block + re-entry emitted after `hostname` / `interface-naming standard` (EAS requires a fresh `sonic-cli` session before the mode change is honored)
